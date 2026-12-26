@@ -9,7 +9,7 @@
 <body class="new-project-body">
     <header class="new-project-header">
         <a href="/dashboard">
-            <img src="{{ url_for('static', filename='img/whitelogonobg1.png') }}" alt="DevpaperLogo">
+            <img src="{{ url_for('static', filename='img/Devpaperlogo.png') }}" alt="DevpaperLogo">
         </a>
     </header>
     <main class="new-project-container">
@@ -18,12 +18,14 @@
                 <h1>New project</h1>
             </div>
             <div class="upload-img">
-                    <img src="{{ url_for('static', filename='img/adicionar-imagem.svg') }}" alt="Upload image">
+                <a href="/add-image">
+                    <img src="{{ url_for('static', filename='img/adicionar-imagem.png') }}" alt="Upload image">
+                </a>
             </div>
-            <div class="input-box">
+            <div class="input-box-create">
                 <input type="text" name="titleForm" id="" placeholder="Insert the project title">
             </div>
-            <div class="input-box">
+            <div class="input-box-create">
                 <input type="text" name="slugForm" id="" placeholder="Insert the project slug">
             </div>
             <div class="input-project-description">
