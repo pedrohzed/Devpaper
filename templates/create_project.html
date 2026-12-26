@@ -8,30 +8,53 @@
 </head>
 <body class="new-project-body">
     <header class="new-project-header">
-        <a href="/dashboard">
+        <a href="{{ url_for('dashboard')}}">
             <img src="{{ url_for('static', filename='img/Devpaperlogo.png') }}" alt="DevpaperLogo">
         </a>
     </header>
     <main class="new-project-container">
-        <form action="" method="post" class="create-project-form">
+        <form action="{{ url_for('create_project')}}" method="post" class="create-project-form">
             
             <div class="new-project-title">
-                <a href="/dashboard" class="back-btn"> <- Back</a>
-                <h1>New project</h1>
+                <a href="{{ url_for('dashboard')}}" class="back-btn"> <- Back</a>
+                <h1 id="new-project-heading">New project</h1>
             </div>
             <div class="upload-img">
-                <a href="/add-image">
                     <img src="{{ url_for('static', filename='img/adicionar-imagem.png') }}" alt="Upload image">
-                </a>
             </div>
             <div class="input-box-create">
-                <input type="text" name="titleForm" id="" placeholder="Insert the project title">
+                <label for="imgForm" class="sr-only">Cover image URL (optional)</label>
+                    <input
+                        type="url"
+                        name="imgForm"
+                        id="imgForm"
+                        maxlength="500"
+                        placeholder="Cover image URL (optional, https://...)"
+                    >
             </div>
             <div class="input-box-create">
-                <input type="text" name="slugForm" id="" placeholder="Insert the project slug">
+                <label for="titleForm" class="sr-only">Project title</label>
+                <input type="text" name="titleForm" id="titleForm" placeholder="Insert the project title" maxlength="120" required>
+            </div>
+
+            <div class="input-box-create">
+                <label for="slugForm" class="sr-only">Project slug</label>
+                <input type="text" name="slugForm" id="slugForm" placeholder="Insert the project slug (e.g., devpaper-v1)" minlength="2" maxlength="200" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" title="Use only lowercase letters, numbers, and hyphens (e.g., my-cool-project)" required>
+                <small class="slug-hint">URL: /@{{ current_user.username }}/your-slug</small>
+            </div>
+
+            <div class="input-box-create">
+                <label for="projectTypeForm" class="sr-only">Project type</label>
+                <select name="projectTypeForm" id="projectTypeForm" required>
+                    <option value="" disabled selected>Select the project type</option>
+                    {% for pytype in project_types %}
+                        <option value="{{ pytype.value }}">{{ pytype.value }}</option>
+                    {% endfor %}
+                </select>
             </div>
             <div class="input-project-description">
-                <input type="text" name="descriptionForm" id="" placeholder="Insert a short description">
+                <label for="descriptionForm" class="sr-only">Short description</label>
+                <textarea name="descriptionForm" id="descriptionForm" rows="4" placeholder="Insert a short description" required></textarea>
             </div>
             <div class="create-project-button">
                 <button type="submit">Create Project!</button>
