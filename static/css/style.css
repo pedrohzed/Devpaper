@@ -193,4 +193,132 @@ body {
 .register-box {
   display: flex;
   justify-content: center;
+  align-items: center;
+}
+
+.welcome-msg {
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  width: 1575px;
+}
+
+.dashboard-header {
+  background-color: #f3f3f3;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  padding: 20px 24px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  margin-bottom: 36px;
+}
+
+.dashboard-header img {
+  height: 60px;
+  width: auto;
+}
+
+.my-projects{
+  display: flex;
+  justify-content: center;
+  padding: 40px 0 0 60px;
+}
+
+.btn-new-project {
+  display: flex;
+  justify-content: center;
+  height: 400px;
+  width: 400px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background-color: #f3f3f3;
+  color: #000;
+  border: 2px solid #363231;
+  border-radius: 30px;
+  font-size: 32px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.btn-new-project:hover {
+  background-color: #aea8a8;
+}
+
+.new-project-header {
+  background-color: #f3f3f3;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  padding: 20px 24px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  margin-bottom: 36px;
+}
+
+.new-project-header img {
+  height: 60px;
+  width: auto;
+}
+.new-project-body {
+  display: flex;
+  align-items: center;
+}
+.new-project-container {
+  display: flex;
+  width: 600px;
+  align-items: center;
+  justify-content: center;
+  background-color: #f3f3f3;
+  border: 2px solid;
+  border-color: #000;
+  border-radius: 20px;
+  padding: 60px 60px 20px 60px ;
+}
+.new-project-title {
+  font-size: 20px;
+  margin-bottom: 40px;
+}
+.upload-img {
+  display: flex;
+  justify-content: center;
+}
+
+.upload-img img{
+  height: 75px;
+  width: 75px;
+}
+
+.input-project-description {
+  position: relative;
+  width: 100%;
+  height: 150px;
+  margin: 20px 0 ;
+}
+
+.input-project-description input {
+  width: 100%;
+  height: 150px;
+  background-color: transparent;
+  border-radius: 20px;
+  padding: 20px 45px 10px 20px;
+}
+
+.create-project-button {
+  display: flex;
+  justify-content: center;
+}
+
+.create-project-button button{
+  background-color: #000;
+  color: #fff;
+  font-size: 20px;
+  width: 100%;
+  height: 50px;
+  border-radius: 20px;
 }

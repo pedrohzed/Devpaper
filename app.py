@@ -136,7 +136,6 @@ def create_project():
         if not title or not slug or not description or not project_type:
                 return "Required fields are missing", 400
                 
-        
         try:
             validate_type = DefaultProjectTypes(project_type).value
         except ValueError:

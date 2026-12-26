@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Project</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="new-project-body">
+    <header class="new-project-header">
+        <a href="/dashboard">
+            <img src="{{ url_for('static', filename='img/whitelogonobg1.png') }}" alt="DevpaperLogo">
+        </a>
+    </header>
+    <main class="new-project-container">
+        <form action="" method="post" class="create-project-form">
+            <div class="new-project-title">
+                <h1>New project</h1>
+            </div>
+            <div class="upload-img">
+                    <img src="{{ url_for('static', filename='img/adicionar-imagem.svg') }}" alt="Upload image">
+            </div>
+            <div class="input-box">
+                <input type="text" name="titleForm" id="" placeholder="Insert the project title">
+            </div>
+            <div class="input-box">
+                <input type="text" name="slugForm" id="" placeholder="Insert the project slug">
+            </div>
+            <div class="input-project-description">
+                <input type="text" name="descriptionForm" id="" placeholder="Insert a short description">
+            </div>
+            <div class="create-project-button">
+                <button type="submit">Create Project!</button>
+            </div>
+        </form>
+    </main>
+</body>
+</html>

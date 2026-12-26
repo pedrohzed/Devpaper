@@ -7,6 +7,17 @@
     <link rel="stylesheet" href="{{ url_for('static', filename="css/style.css")}}">
 </head>
 <body>
-    <h1>Hello, {{current_user.name}}</h1>
+    <header class="dashboard-header">
+        <img src="{{ url_for('static', filename="img/newlogo.png")}}" alt="DevpaperLogo">
+    </header>
+    <div class="welcome-msg">
+        <h1>Hello,{{current_user.name}}</h1>
+    </div>
+    <main class="my-projects">
+        <a href="projects/new" class="btn-new-project">
+            <span class="btn-plus" aria-hidden="true">+</span>
+            <span>Create new project</span>
+        </a>
+    </main>
 </body>
 </html>
