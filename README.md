@@ -45,7 +45,7 @@ Semantic HTML5 and pure CSS3 (Flexbox & CSS Grid, `Lexend` / `DM Sans` typograph
 
 | Create project | Test created project |
 | :---: | :---: |
-| <img src="static/img/screenshots/createproject.png" alt="Create project" height="256"> | <img src="static/img/screenshots/testcreatedproject.png" alt="Test created project" height="256"> |
+| <img src="static/img/screenshots/createproject.png" alt="Create project" height="256"> | <img src="static/img/screenshots/testcreatedproject.png" alt="Preview" height="256"> |
 
 ---
 
