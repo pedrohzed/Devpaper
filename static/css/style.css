@@ -104,6 +104,7 @@ button {
   max-width: 560px;
   height: auto;
   display: block;
+  margin-bottom: 20px;
 }
 
 .hero-subtitle {
