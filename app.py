@@ -218,7 +218,7 @@ def create_devlog(username: str,slug:str):
             if not title or not content:
                 return "Missing title or content", 400
             if len(title) > 150:
-                return "Title must be < 150", 400
+                return "Title must be at most 150", 400
             if image_url and not image_url.startswith(("http://","https://")):
                 return "Invalid image URL", 400
             
