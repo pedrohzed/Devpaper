@@ -1,7 +1,7 @@
 from flask import Flask, render_template, redirect, request, url_for
 from flask_login import LoginManager, login_user, login_required, logout_user, current_user
 from dotenv import load_dotenv
-from models import User, Project, DefaultProjectTypes
+from models import User, Project, DefaultProjectTypes, Devlog
 from db import db
 import os
 from sqlalchemy import or_
@@ -172,6 +172,65 @@ def create_project():
         db.session.rollback()
         app.logger.exception("Database error while creating project")
         return "Database error while creating Project", 500
+
+def get_project_by_author_and_slug(username:str,slug:str):
+    author = User.query.filter_by(username=username.strip().lower()).first()
+    if author is None:
+        return None, None
+    
+    project = Project.query.filter_by(user_id=author.id,slug=slug.strip().lower()).first()
+    return author, project
+
+@app.route("/@<string:username>/<string:slug>", methods=["GET"])
+def project_page(username: str, slug:str):
+    try:
+        author, project = get_project_by_author_and_slug(username, slug)
+        if author is None or project is None:
+            return "Project not found", 404
+        
+        is_owner = current_user.is_authenticated and current_user.id == project.author.id
+        devlogs = project.devlogs
+        
+        return render_template("project_detail.html",author=author, project=project, devlogs=devlogs, is_owner=is_owner,), 200
+    except SQLAlchemyError as exc:
+        app.logger.exception("Database error loading /@%s/%s: %s", username, slug, exc)
+        return "Database error loading project", 500
+    
+@app.route("/@<string:username>/<string:slug>/devlogs/new", methods=["GET", "POST"])
+@login_required
+def create_devlog(username: str,slug:str):
+    try:
+        author,project = get_project_by_author_and_slug(username, slug)
+        if author is None or project is None:
+            return "Project not found", 404
+        
+        if current_user.id != project.user_id:
+            return "User not authorized", 403
+        
+        if request.method == "GET":
+            return render_template("new_devlog.html", author=author, project=project), 200
+        
+        elif request.method == "POST":
+            title = request.form.get("titleForm", "").strip()
+            content = request.form.get("contentForm", "").strip()
+            image_url = request.form.get("imgForm", "").strip() or None
+            
+            if not title or not content:
+                return "Missing title or content", 400
+            if len(title) > 150:
+                return "Title must be < 150", 400
+            if image_url and not image_url.startswith(("http://","https://")):
+                return "Invalid image URL", 400
+            
+            new_devlog = Devlog(project_id=project.id,title=title,content=content,image_url=image_url)
+            db.session.add(new_devlog)
+            db.session.commit()
+            return redirect(url_for("project_page", username=author.username,slug=project.slug))
+    except SQLAlchemyError:
+        db.session.rollback()
+        app.logger.exception("Database error while creating Devlog")
+        return "Database error while creating Devlog", 500
+
     
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run()
