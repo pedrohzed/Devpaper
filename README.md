@@ -55,3 +55,58 @@ Semantic HTML5 and pure CSS3 (Flexbox & CSS Grid, `Lexend` / `DM Sans` typograph
 - [ ] Public newspaper-style project pages (`/@username/slug`)
 - [ ] Edit and delete projects/devlogs
 - [ ] Code refactor with Flask Blueprints and CSRF protection
+
+---
+
+## Getting started
+
+### Requirements
+
+- Python 3.10+ and pip
+- Git
+
+### Installation 
+
+1. Clone the repository and install dependencies:
+```bash
+git clone https://github.com/pedrohzed/Devpaper.git
+cd Devpaper
+python -m venv .venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+2. Create a `.env` file in the root directory:
+```env
+SECRET_KEY=your-secret-key-here
+# Optional: leave blank to use local SQLite (sqlite:///database.db)
+DATABASE_URL=postgresql://user:password@host/dbname?sslmode=require
+```
+
+3. Run database migrations and start the server:
+```bash
+flask --app app db upgrade
+python app.py
+```
+
+Open the URL printed in the terminal (usually `http://127.0.0.1:5000`).
+
+---
+
+## Credits
+
+- **Built by:** Pedro Azevedo ([@pedrohzed](https://github.com/pedrohzed)) for Hack Club's [Voyage](https://voyage.hackclub.com)
+- **Fonts:** [Lexend](https://fonts.google.com/specimen/Lexend) and [DM Sans](https://fonts.google.com/specimen/DM+Sans) via Google Fonts.
+- **Visual Assets:**
+  - Logo & icons: I drew them myself.
+  - Paper texture (`papel.webp`): Unsplash
+- **Tutorials & Docs:**
+  - [https://youtu.be/8ebIEefhBpM](https://youtu.be/8ebIEefhBpM)
+  - [https://youtu.be/fX5WCe3d8WU](https://youtu.be/fX5WCe3d8WU)
+  - [https://youtu.be/fd8ox2I9-54](https://youtu.be/fd8ox2I9-54)
+  - [https://youtu.be/PTG88SRoo5w](https://youtu.be/PTG88SRoo5w)
+  - [https://youtu.be/GdS2nmMxNps](https://youtu.be/GdS2nmMxNps)
+  - [https://youtu.be/yP3X4gSUYHM](https://youtu.be/yP3X4gSUYHM)
+  - [https://youtu.be/OIxyTyJw2hg](https://youtu.be/OIxyTyJw2hg)
+  
+- **AI Assistance:** I used AI for debugging and to help me learn Flask, HTML, and CSS, but most of the code was written by me applying what I learned from AI and YouTube tutorials.
