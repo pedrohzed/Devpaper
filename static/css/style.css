@@ -428,3 +428,80 @@ button {
   background-color: #363231;
   transform: translateY(-2px);
 }
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    width: 400px;
+    min-height: 400px;
+    max-width: 100%;
+    background-color: #f3f3f3;
+    color: #000;
+    border: 2px solid #363231;
+    border-radius: 30px;
+    overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+.project-card-img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-bottom: 2px solid #363231;
+  display: block;
+}
+
+.project-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+  padding: 24px;
+}
+
+.project-badge {
+  align-self: flex-start;
+  background-color: #000;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.project-card-title {
+  font-size: 24px;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.project-card-description {
+  font-size: 15px;
+  line-height: 1.45;
+  color: #363231;
+  flex: 1;
+  word-break: break-word;
+}
+
+.project-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #d0cbc8;
+  font-size: 13px;
+  color: #4a4846;
+}
+
+.project-slug {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -3,21 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Devpaper | Dashboard</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename="css/style.css")}}">
+    <title>DevPaper | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
     <header class="dashboard-header">
-        <img src="{{ url_for('static', filename="img/Devpaperlogo.png")}}" alt="DevpaperLogo">
+        <nav aria-label="Dashboard navigation">
+            <a href="{{ url_for('dashboard') }}">
+                <img src="{{ url_for('static', filename='img/Devpaperlogo.png') }}" alt="DevPaper Logo">
+            </a>
+        </nav>
     </header>
-    <div class="welcome-msg">
-        <h1>Hello,{{current_user.name}}</h1>
-    </div>
-    <main class="my-projects">
-        <a href="projects/new" class="btn-new-project">
-            <span class="btn-plus" aria-hidden="true">+</span>
-            <span>Create new project</span>
-        </a>
+
+    <main>
+        <section class="welcome-msg">
+            <h1>Hello, {{ user.name }}</h1>
+        </section>
+
+        <section class="my-projects" aria-label="Your projects">
+            <a href="{{ url_for('create_project') }}" class="btn-new-project">
+                <span class="btn-plus" aria-hidden="true">+</span>
+                <span>Create new project</span>
+            </a>
+
+            {% for project in projects %}
+                <article class="project-card">
+                    {% if project.image_url %}
+                        <img
+                            src="{{ project.image_url }}"
+                            alt="{{ project.title }}"
+                            class="project-card-img"
+                        >
+                    {% endif %}
+
+                    <div class="project-card-body">
+                        <span class="project-badge">{{ project.project_type }}</span>
+                        <h2 class="project-card-title">{{ project.title }}</h2>
+                        <p class="project-card-description">{{ project.description }}</p>
+
+                        <footer class="project-card-footer">
+                            <span class="project-slug">/@{{ user.username }}/{{ project.slug }}</span>
+                            {% if project.created_at %}
+                                <time datetime="{{ project.created_at.isoformat() }}">
+                                    {{ project.created_at.strftime('%Y-%m-%d') }}
+                                </time>
+                            {% endif %}
+                        </footer>
+                    </div>
+                </article>
+            {% endfor %}
+        </section>
     </main>
 </body>
 </html>
