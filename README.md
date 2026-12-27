@@ -93,6 +93,11 @@ Open the URL printed in the terminal (usually `http://127.0.0.1:5000`).
 
 ---
 
+### Demo Account
+Want to test DevPaper without registering? Use:
+- **Email / Username:** `demo@devpaper.app`
+- **Password:** `devpaper123`
+
 ## Credits
 
 - **Built by:** Pedro Azevedo ([@pedrohzed](https://github.com/pedrohzed)) for Hack Club's [Voyage](https://voyage.hackclub.com)
