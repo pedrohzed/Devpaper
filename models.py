@@ -49,6 +49,19 @@ class Project(db.Model):
     
     description = db.Column(db.Text, nullable=False)
     
-    image_url = db.Column(db.String(500), nullable=True)    
+    image_url = db.Column(db.Text, nullable=True)    
     
     created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc),)
+    
+    devlogs = db.relationship("Devlog", back_populates="project", lazy=True, cascade="all, delete-orphan", order_by="Devlog.created_at.desc()")
+    
+class Devlog(db.Model):
+    __tablename__ = 'devlogs'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    project_id = db.Column(db.Integer, db.ForeignKey("projects.id", ondelete="CASCADE"), index=True, nullable=False)
+    title = db.Column(db.String(150), nullable=False)
+    content = db.Column(db.Text,nullable=False)
+    image_url = db.Column(db.Text, nullable=True)
+    created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc),)
+    project = db.relationship("Project", back_populates="devlogs")
