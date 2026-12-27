@@ -104,6 +104,7 @@ Want to test DevPaper without registering? Use:
 - **Fonts:** [Lexend](https://fonts.google.com/specimen/Lexend) and [DM Sans](https://fonts.google.com/specimen/DM+Sans) via Google Fonts.
 - **Visual Assets:**
   - Logo & icons: I drew them myself.
+  - Demo icon: Magnific
   - Paper texture (`papel.webp`): Unsplash
 - **Tutorials & Docs:**
   - [https://youtu.be/8ebIEefhBpM](https://youtu.be/8ebIEefhBpM)
