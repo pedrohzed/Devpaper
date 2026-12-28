@@ -633,3 +633,20 @@ button {
 .btn-devlog {
   white-space: nowrap;
 }
+
+.devlogs {
+  background-color: #f3f3f3;
+  border: 2px solid #000;
+  border-radius: 30px;
+  padding: 20px;
+  height: 680px;
+  width: 100%;
+}
+
+.devlogs h2 {
+  margin-bottom: 10px;
+}
+
+.devlogs time {
+  margin-bottom: 20px;
+}
