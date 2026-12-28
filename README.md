@@ -1,4 +1,4 @@
-# DevPaper v1.0.0
+# DevPaper v1.5.0
 
 **Organize your projects with images and devlogs looking like a newspaper!**
 
