@@ -27,6 +27,7 @@
             </a>
 
             {% for project in projects %}
+            <a href="{{ url_for('project_page', username=user.username, slug=project.slug) }}">
                 <article class="project-card">
                     {% if project.image_url %}
                         <img
@@ -35,7 +36,6 @@
                             class="project-card-img"
                         >
                     {% endif %}
-
                     <div class="project-card-body">
                         <span class="project-badge">{{ project.project_type }}</span>
                         <h2 class="project-card-title">{{ project.title }}</h2>
@@ -51,6 +51,7 @@
                         </footer>
                     </div>
                 </article>
+            </a>
             {% endfor %}
         </section>
     </main>

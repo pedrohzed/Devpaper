@@ -233,4 +233,4 @@ def create_devlog(username: str,slug:str):
 
     
 if __name__ == "__main__":
-    app.run()
+    app.run(debug=True)

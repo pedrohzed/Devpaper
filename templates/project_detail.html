@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
+    <title>{{ project.title }}</title>
+</head>
+<body>
+    <header class="project-detail-header">
+        <div class="project-detail-header-logo">
+            <a href="{{ url_for('dashboard') }}">
+                <img src="{{ url_for('static', filename='img/Devpaperlogo.png') }}" alt="DevPaper Logo">
+            </a>
+        </div>
+        <nav class="nav-actions">
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('login')}}" class="btn btn-light">Login</a>
+                <a href="{{ url_for('register')}}" class="btn btn-dark">Create account</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="project-details-main">
+        <section class="project-details">
+            <header class="project-detail-top">
+                <div class="project-detail-title">
+                    <span class="project-badge">{{ project.project_type }}</span>
+                    <h1 id="project-title">{{ project.title }}</h1>
+                    <p class="project-detail-author">by @{{ author.username }}</p>
+                </div>
+                {% if project.image_url %}
+                    <figure class="project-image">
+                        <img
+                            src="{{ project.image_url }}"
+                            alt="{{ project.title }}"
+                        >
+                    </figure>
+                {% endif %}
+            </header>
+
+            <div class="project-detail-content">
+                <p>{{ project.description }}</p>
+            </div>
+            {% if is_owner %}
+                <div class="project-owner-actions">
+                    <a href="{{ url_for('create_devlog', username=author.username, slug=project.slug) }}" class="btn btn-dark">+ New devlog</a>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>
