@@ -2,7 +2,7 @@
 
 **Organize your projects with images and devlogs looking like a newspaper!**
 
-DevPaper is a project-logging website built with Flask + SQLAlchemy and PostgreSQL (Neon), designed with a newspaper aesthetic. Built as part of Hack Club's [Voyage](https://voyage.hackclub.com).
+DevPaper is a website that you can tell about your project without boring changelogs, looking like a newspapper. Built with Flask + SQLAlchemy and PostgreSQL (Neon), designed with a newspaper aesthetic. Built as part of Hack Club's [Voyage](https://voyage.hackclub.com).
 
 You can check it out at: [DevPaper](https://the-dev-paper.vercel.app)
 
@@ -11,16 +11,16 @@ You can check it out at: [DevPaper](https://the-dev-paper.vercel.app)
 ## Features
 
 ### Authentication (`/register`, `/login`, `/logout`)
-Account creation and login powered by `Flask-Login`, password hashing via `werkzeug.security`, and duplicate email/username protection (`409 Conflict`).
+Account creation and login using by `Flask-Login`, password hashing via `werkzeug.security`, and duplicate email/username protection (`409 Conflict`).
 
 ### Project Creation (`/projects/new`)
 Full server-side validation for required fields, project category via `DefaultProjectTypes` Enum, URL-safe slugs with regex (`^[a-z0-9]+(?:-[a-z0-9]+)*$`), optional cover image URL protocol check (`http://` / `https://`), and per-user unique slug enforcement.
 
-### Personal Dashboard (`/dashboard`)
-Displays all projects belonging to the logged-in user, sorted from newest to oldest (`created_at.desc()`), rendered as cards alongside the `+ Create new project` tile.
+### User Dashboard (`/dashboard`)
+Displays all projects of the current logged user, sorted from newest to oldest (`created_at.desc()`), rendered as cards alongside the `+ Create new project` tile.
 
 ### Newspaper Aesthetic
-Semantic HTML5 and pure CSS3 (Flexbox & CSS Grid, `Lexend` / `DM Sans` typography, and paper texture background — no CSS frameworks).
+HTML5 and pure CSS3 (Flexbox and CSS Grid, `Lexend` / `DM Sans` typography, and paper texture background (from a feedback)).
 
 ---
 
