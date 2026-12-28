@@ -3,61 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New Project</title>
+    <title>New Devlog</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body class="new-devlog-body">
-    <header class="new-project-header">
+    <header class="project-detail-header">
         <a href="{{ url_for('dashboard')}}">
             <img src="{{ url_for('static', filename='img/Devpaperlogo.png') }}" alt="DevpaperLogo">
         </a>
     </header>
-    <main class="new-project-container">
-        <form action="{{ url_for('create_project')}}" method="post" class="create-project-form">
+    <main class="new-devlog-container">
+        <form action="{{ url_for('create_devlog', username=author.username, slug=project.slug) }}" method="post" class="create-devlog-form">
             
-            <div class="new-project-title">
-                <a href="{{ url_for('dashboard')}}" class="back-btn"> <- Back</a>
-                <h1 id="new-project-heading">New project</h1>
+            <div class="new-devlog-title">
+                <a href="{{ url_for('project_page', username=author.username, slug=project.slug)}}" class="back-btn"> <- Back</a>
+                <h1 id="new-devlog-heading">New devlog</h1>
             </div>
             <div class="upload-img">
                     <img src="{{ url_for('static', filename='img/adicionar-imagem.png') }}" alt="Upload image">
             </div>
             <div class="input-box-create">
                 <label for="imgForm" class="sr-only">Cover image URL (optional)</label>
-                    <input
+                <input
                         type="url"
                         name="imgForm"
                         id="imgForm"
                         maxlength="500"
                         placeholder="Cover image URL (optional, https://...)"
-                    >
+                        value="request.form.get('imgForm', '')"
+                >
             </div>
-            <div class="input-box-create">
-                <label for="titleForm" class="sr-only">Project title</label>
-                <input type="text" name="titleForm" id="titleForm" placeholder="Insert the project title" maxlength="120" required>
+            <div class="input-devlog-description">
+                <label for="contentForm" class="sr-only">Devlog content</label>
+                <textarea name="contentForm" id="contentForm" placeholder="What did you build today?" required>{{ request.form.get('content', '') }}</textarea>
             </div>
-
-            <div class="input-box-create">
-                <label for="slugForm" class="sr-only">Project slug</label>
-                <input type="text" name="slugForm" id="slugForm" placeholder="Insert the project slug (e.g., devpaper-v1)" minlength="2" maxlength="200" pattern="[a-z0-9]+(?:-[a-z0-9]+)*" title="Use only lowercase letters, numbers, and hyphens (e.g., my-cool-project)" required>
-                <small class="slug-hint">URL: /@{{ current_user.username }}/your-slug</small>
-            </div>
-
-            <div class="input-box-create">
-                <label for="projectTypeForm" class="sr-only">Project type</label>
-                <select name="projectTypeForm" id="projectTypeForm" required>
-                    <option value="" disabled selected>Select the project type</option>
-                    {% for pytype in project_types %}
-                        <option value="{{ pytype.value }}">{{ pytype.value }}</option>
-                    {% endfor %}
-                </select>
-            </div>
-            <div class="input-project-description">
-                <label for="descriptionForm" class="sr-only">Short description</label>
-                <textarea name="descriptionForm" id="descriptionForm" rows="4" placeholder="Insert a short description" required></textarea>
-            </div>
-            <div class="create-project-button">
-                <button type="submit">Create Project!</button>
+            <div class="create-devlog-button">
+                <button type="submit">Create devlog!</button>
             </div>
         </form>
     </main>

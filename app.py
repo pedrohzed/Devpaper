@@ -208,21 +208,18 @@ def create_devlog(username: str,slug:str):
             return "User not authorized", 403
         
         if request.method == "GET":
-            return render_template("new_devlog.html", author=author, project=project), 200
+            return render_template("new_devlog.html", author=author, project=project, username=author.username,slug=project.slug), 200
         
         elif request.method == "POST":
-            title = request.form.get("titleForm", "").strip()
             content = request.form.get("contentForm", "").strip()
             image_url = request.form.get("imgForm", "").strip() or None
             
-            if not title or not content:
-                return "Missing title or content", 400
-            if len(title) > 150:
-                return "Title must be at most 150", 400
+            if not content:
+                return "Missing devlog content", 400
             if image_url and not image_url.startswith(("http://","https://")):
                 return "Invalid image URL", 400
             
-            new_devlog = Devlog(project_id=project.id,title=title,content=content,image_url=image_url)
+            new_devlog = Devlog(project_id=project.id,content=content,image_url=image_url)
             db.session.add(new_devlog)
             db.session.commit()
             return redirect(url_for("project_page", username=author.username,slug=project.slug))
