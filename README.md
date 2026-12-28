@@ -19,6 +19,9 @@ Full server-side validation for required fields, project category via `DefaultPr
 ### User Dashboard (`/dashboard`)
 Displays all projects of the current logged user, sorted from newest to oldest (`created_at.desc()`), rendered as cards alongside the `+ Create new project` tile.
 
+### Public Project Page and Create Devlog
+Displays Project information and if you are the project owner, you can create Devlogs. Devlogs feature is kinda ugly and I will change the design but It's working, you can create devlogs describing what you've made and putting a picture (optional.
+
 ### Newspaper Aesthetic
 HTML5 and pure CSS3 (Flexbox and CSS Grid, `Lexend` / `DM Sans` typography, and paper texture background (from a feedback)).
 
@@ -51,7 +54,7 @@ HTML5 and pure CSS3 (Flexbox and CSS Grid, `Lexend` / `DM Sans` typography, and 
 
 ## Roadmap (Upcoming Reships)
 
-- [ ] `Devlog` model and creation flow to post updates inside each project
+- [x] `Devlog` model and creation flow to post updates inside each project
 - [ ] Public newspaper-style project pages (`/@username/slug`)
 - [ ] Edit and delete projects/devlogs
 - [ ] Code refactor with Flask Blueprints and CSRF protection
