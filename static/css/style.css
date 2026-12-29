@@ -36,9 +36,15 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+<<<<<<< HEAD
   background-color: var(--color-bg);
   font-family: var(--font-primary);
   color: var(--color-black);
+=======
+  background-color: #f3f3f3;
+  font-family: 'Newsreader', sans-serif;
+  color: #000;
+>>>>>>> 704b40c3cf5e38e189230712156acb90106b758a
   background-image: url('../img/papel.webp');
   background-attachment: fixed;
   background-size: cover;
@@ -631,9 +637,14 @@ button {
   gap: 8px;
 }
 
+<<<<<<< HEAD
 .project-title h1,
 .project-detail-title h1 {
   font-size: clamp(2rem, 6vw, 4rem);
+=======
+.project-title h1 {
+  font-size: 90px;
+>>>>>>> 704b40c3cf5e38e189230712156acb90106b758a
   line-height: 1.15;
   color: var(--color-black);
   word-break: break-word;
