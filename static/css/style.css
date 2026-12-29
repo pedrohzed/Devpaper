@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Lexend:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap');
 
 * {
   margin: 0;
@@ -13,7 +13,7 @@ body {
   flex-direction: column;
   min-height: 100vh;
   background-color: #f3f3f3;
-  font-family: 'lexend', sans-serif;
+  font-family: 'Newsreader', sans-serif;
   color: #000;
   background-image: url('../img/papel.webp');
   background-attachment: fixed;
@@ -599,7 +599,7 @@ button {
 }
 
 .project-title h1 {
-  font-size: 36px;
+  font-size: 90px;
   line-height: 1.15;
   color: #000;
   word-break: break-word;
