@@ -1,5 +1,29 @@
 @import url('https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap');
 
+:root {
+  --font-primary: 'Newsreader', serif;
+  --font-secondary: 'Lexend', sans-serif;
+
+  --color-bg: #f3f3f3;
+  --color-surface: #f3f3f3;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-dark: #262322;
+  --color-dark-hover: #363231;
+  --color-muted: #4a4846;
+  --color-muted-hover: #5c5957;
+  --color-border-light: #d0cbc8;
+  --color-hover-card: #aea8a8;
+
+  --radius-md: 20px;
+  --radius-lg: 30px;
+  --radius-pill: 999px;
+
+  --shadow-header: 0 4px 10px rgba(0, 0, 0, 0.15);
+  --shadow-card: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+/* Reset global */
 * {
   margin: 0;
   padding: 0;
@@ -12,9 +36,9 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background-color: #f3f3f3;
-  font-family: 'Newsreader', sans-serif;
-  color: #000;
+  background-color: var(--color-bg);
+  font-family: var(--font-primary);
+  color: var(--color-black);
   background-image: url('../img/papel.webp');
   background-attachment: fixed;
   background-size: cover;
@@ -35,21 +59,29 @@ button {
   padding: 0;
   margin: -1px;
   overflow: hidden;
-  clip: rect(0,0,0,0);
+  clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
 }
-/*Landing page*/
+
+/* Headers */
 .header,
+.dashboard-header,
+.new-project-header,
 .project-detail-header {
   display: flex;
   align-items: center;
   gap: 16px;
-  background-color: #f3f3f3;
+  background-color: var(--color-surface);
   width: 100%;
   padding: 20px 24px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-  margin-bottom: 36px; 
+  box-shadow: var(--shadow-header);
+  margin-bottom: 36px;
+}
+
+.dashboard-header,
+.new-project-header {
+  justify-content: flex-start;
 }
 
 .project-detail-header-logo {
@@ -57,12 +89,20 @@ button {
   align-items: center;
 }
 
+.dashboard-header img,
+.new-project-header img,
 .project-detail-header img {
   height: 60px;
   width: auto;
   display: block;
   cursor: pointer;
   transition: transform 0.15s ease;
+}
+
+.dashboard-header img:hover,
+.new-project-header img:hover,
+.project-detail-header img:hover {
+  transform: translateY(2px);
 }
 
 .nav-actions {
@@ -72,15 +112,18 @@ button {
   gap: 16px;
 }
 
+/* Botões globais */
 .btn {
   text-decoration: none;
-  color: #fff;
+  color: var(--color-white);
   font-weight: 600;
   font-size: 15px;
   padding: 14px 32px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   transition: transform 0.15s ease, background-color 0.2s ease;
   display: inline-block;
+  cursor: pointer;
+  border: none;
 }
 
 .btn:hover {
@@ -88,20 +131,47 @@ button {
 }
 
 .btn-light {
-  background-color: #4a4846;
+  background-color: var(--color-muted);
 }
+
 .btn-light:hover {
-  background-color: #5c5957;
+  background-color: var(--color-muted-hover);
 }
 
 .btn-dark {
-  background-color: #262322;
+  background-color: var(--color-dark);
 }
 
 .btn-dark:hover {
-  background-color: #363231;
+  background-color: var(--color-dark-hover);
 }
 
+.btn-devlog {
+  white-space: nowrap;
+}
+
+.back-btn {
+  justify-self: start;
+  font-size: 15px;
+  font-weight: 600;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.back-btn:hover {
+  background-color: var(--color-dark-hover);
+  transform: translateY(-2px);
+}
+
+/* Landing Page */
 .hero {
   width: 100%;
   margin: 0 auto;
@@ -124,10 +194,10 @@ button {
 }
 
 .hero-subtitle {
-  font-size: 28px;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
   font-weight: 600;
   line-height: 1.35;
-  color: #000000;
+  color: var(--color-black);
   margin-bottom: 40px;
 }
 
@@ -136,12 +206,13 @@ button {
   font-size: 15px;
 }
 
-/*Login and Register*/
+/* Login e Registro */
 .auth-body {
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 90vh;
+  padding: 20px;
 }
 
 .container {
@@ -150,12 +221,11 @@ button {
   align-items: center;
   width: 100%;
   max-width: 400px;
-  background-color: #fff;
+  background-color: var(--color-white);
   border: 2px solid rgba(255, 255, 255, 0.2);
-  border-radius: 20px;
-  color: #000;
-  box-shadow: 0 0 10px rgba(0, 0, 0, .2);
-  border-radius: 20px;
+  border-radius: var(--radius-md);
+  color: var(--color-black);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
   padding: 44px 32px;
 }
 
@@ -185,14 +255,16 @@ button {
 .input-box {
   position: relative;
   width: 100%;
-  margin: 24px 0 ;
+  margin: 24px 0;
 }
 
 .input-box input {
   width: 100%;
   background-color: transparent;
-  border-radius: 20px;
+  border: 1.5px solid var(--color-black);
+  border-radius: var(--radius-md);
   padding: 14px 45px 14px 20px;
+  font-size: 15px;
 }
 
 .input-box i {
@@ -200,6 +272,7 @@ button {
   right: 20px;
   top: 70%;
   transform: translateY(-70%);
+  pointer-events: none;
 }
 
 .auth-btn {
@@ -211,12 +284,12 @@ button {
 }
 
 .auth-btn button {
-  background-color: #262322;
-  color: #fff;
+  background-color: var(--color-dark);
+  color: var(--color-white);
   height: 54px;
   width: 100%;
   border: none;
-  border-radius: 20px;
+  border-radius: var(--radius-md);
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
@@ -224,7 +297,7 @@ button {
 }
 
 .auth-btn button:hover {
-  background-color: #363231;
+  background-color: var(--color-dark-hover);
 }
 
 .register-box {
@@ -233,7 +306,7 @@ button {
   align-items: center;
 }
 
-/*Dashboard*/
+/* Dashboard */
 .welcome-msg {
   display: flex;
   text-align: center;
@@ -244,34 +317,7 @@ button {
   padding: 0 24px;
 }
 
-.dashboard-header,
-.new-project-header {
-  background-color: #f3f3f3;
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  width: 100%;
-  padding: 20px 24px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-  margin-bottom: 36px;
-}
-
-.dashboard-header img,
-.new-project-header img  {
-  height: 60px;
-  width: auto;
-  display: block;
-  cursor: pointer;
-  transition: transform 0.15s ease;
-}
-
-.dashboard-header img:hover,
-.new-project-header img:hover,
-.project-detail-header img:hover {
-  transform: translateY(2px);
-}
-
-.my-projects{
+.my-projects {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
@@ -279,19 +325,26 @@ button {
   padding: 40px 24px 60px;
 }
 
+.my-projects > a:not(.btn-new-project) {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  max-width: 100%;
+}
+
 .btn-new-project {
   height: 400px;
   width: 400px;
+  max-width: 100%;
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  max-width: 100%;
   gap: 8px;
   padding: 10px 16px;
-  background-color: #f3f3f3;
-  color: #000;
-  border: 2px solid #363231;
-  border-radius: 30px;
+  background-color: var(--color-surface);
+  color: var(--color-black);
+  border: 2px solid var(--color-dark-hover);
+  border-radius: var(--radius-lg);
   font-size: 32px;
   font-weight: 600;
   text-decoration: none;
@@ -300,27 +353,114 @@ button {
 }
 
 .btn-new-project:hover {
-  background-color: #aea8a8;
+  background-color: var(--color-hover-card);
 }
 
-/*Create project*/
+/* Cards de Projeto e Devlog */
+.project-card,
+.devlog-card {
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  min-height: 400px;
+  max-width: 100%;
+  background-color: var(--color-surface);
+  color: var(--color-black);
+  border: 2px solid var(--color-dark-hover);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
 
+.project-card:hover,
+.devlog-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+}
+
+.project-card-img,
+.devlog-card-img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-bottom: 2px solid var(--color-dark-hover);
+  display: block;
+}
+
+.project-card-body,
+.devlog-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+  padding: 24px;
+}
+
+.project-badge,
+.devlog-badge {
+  align-self: flex-start;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.project-card-title,
+.devlog-card-title {
+  font-size: 24px;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.project-card-description,
+.devlog-card-description {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--color-dark-hover);
+  flex: 1;
+  word-break: break-word;
+}
+
+.project-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border-light);
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.project-slug {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Criar Projeto e Devlog */
 .new-project-body,
 .new-devlog-body {
   display: flex;
+  flex-direction: column;
   align-items: center;
 }
+
 .new-project-container,
 .new-devlog-container {
   display: flex;
+  flex-direction: column;
   width: calc(100% - 32px);
   max-width: 600px;
   align-items: center;
   justify-content: center;
-  background-color: #f3f3f3;
-  border: 2px solid #000;
-  border-radius: 20px;
-  padding: 40px 48px ;
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-black);
+  border-radius: var(--radius-md);
+  padding: 40px 48px;
   margin-bottom: 48px;
 }
 
@@ -354,17 +494,36 @@ button {
   margin-bottom: 4px;
 }
 
-.upload-img img{
+.upload-img img {
   height: 75px;
   width: auto;
+  cursor: pointer;
   transition: transform 0.15s ease;
 }
 
-.upload-img img:hover{
+.upload-img img:hover {
   transform: translateY(-3px);
 }
 
-.input-project-description, 
+.input-box-create {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.input-box-create input,
+.input-box-create select {
+  width: 100%;
+  background-color: transparent;
+  padding: 14px 18px;
+  color: var(--color-black);
+  border: 1.5px solid var(--color-black);
+  border-radius: var(--radius-md);
+  font-size: 15px;
+}
+
+.input-project-description,
 .input-devlog-description {
   width: 100%;
 }
@@ -375,9 +534,9 @@ button {
   min-height: 130px;
   padding: 14px 18px;
   background-color: transparent;
-  color: #000;
-  border: 1.5px solid #000;
-  border-radius: 20px;
+  color: var(--color-black);
+  border: 1.5px solid var(--color-black);
+  border-radius: var(--radius-md);
   font-size: 15px;
   line-height: 1.4;
   resize: vertical;
@@ -388,7 +547,8 @@ button {
   width: 100%;
   height: 150px;
   background-color: transparent;
-  border-radius: 20px;
+  border: 1.5px solid var(--color-black);
+  border-radius: var(--radius-md);
   padding: 20px 45px 10px 20px;
 }
 
@@ -401,153 +561,25 @@ button {
 
 .create-project-button button,
 .create-devlog-button button {
-  background-color: #000;
-  color: #fff;
+  background-color: var(--color-black);
+  color: var(--color-white);
   font-size: 18px;
   font-weight: 600;
   width: 100%;
   height: 50px;
   border: none;
-  border-radius: 20px;
+  border-radius: var(--radius-md);
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
-.create-project-button button:hover
+.create-project-button button:hover,
 .create-devlog-button button:hover {
-  background-color: #363231;
+  background-color: var(--color-dark-hover);
   transform: translateY(-1px);
 }
 
-.input-box-create {
-  display: flex;
-  flex-direction:column;
-  gap: 6px;
-  width: 100%;
-}
-
-.input-box-create input,
-.input-box-create select {
-  width: 100%;
-  background-color: transparent;
-  padding: 14px 18px;
-  color: #000;
-  border: 1.5px solid #000;
-  border-radius: 20px;
-  font-size: 15px;
-}
-
-.back-btn {
-  justify-self: start;
-  font-size: 15px;
-  font-weight: 600;
-  background-color: #000;
-  color: #fff;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 20px;
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  text-decoration: none;
-  transition: transform 0.15s ease, background-color 0.2s ease;
-}
-
-.back-btn:hover {
-  background-color: #363231;
-  transform: translateY(-2px);
-}
-
-.project-card,
-.devlog-card {
-    display: flex;
-    flex-direction: column;
-    width: 400px;
-    min-height: 400px;
-    max-width: 100%;
-    background-color: #f3f3f3;
-    color: #000;
-    border: 2px solid #363231;
-    border-radius: 30px;
-    overflow: hidden;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.project-card:hover,
-.devlog-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
-}
-
-.project-card-img,
-.devlog-card-img {
-  width: 100%;
-  height: 170px;
-  object-fit: cover;
-  border-bottom: 2px solid #363231;
-  display: block;
-}
-
-.project-card-body,
-.devlog-card-body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  gap: 12px;
-  padding: 24px;
-}
-
-.project-badge,
-.devlog-badge {
-  align-self: flex-start;
-  background-color: #000;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  padding: 4px 12px;
-  border-radius: 999px;
-}
-
-.project-card-title,
-.devlog-card-title {
-  font-size: 24px;
-  line-height: 1.25;
-  word-break: break-word;
-}
-
-.project-card-description ,
-.devlog-card-description {
-  font-size: 15px;
-  line-height: 1.45;
-  color: #363231;
-  flex: 1;
-  word-break: break-word;
-}
-
-.project-card-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  padding-top: 12px;
-  border-top: 1px solid #d0cbc8;
-  font-size: 13px;
-  color: #4a4846;
-}
-
-.project-slug {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.my-projects > a:not(.btn-new-project) { 
-  text-decoration: none;
-  color: inherit; 
-  display: block;
-  max-width: 100%; 
-}
+/* Detalhes do Projeto */
 .project-details-main {
   width: calc(100% - 32px);
   max-width: 860px;
@@ -556,11 +588,12 @@ button {
   flex-direction: column;
   gap: 28px;
 }
+
 .project-details {
   width: 100%;
-  background-color: #f3f3f3;
-  border: 2px solid #262322;
-  border-radius: 30px;
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-dark);
+  border-radius: var(--radius-lg);
   padding: 32px;
   display: flex;
   flex-direction: column;
@@ -576,10 +609,10 @@ button {
 .project-image {
   flex: 0 0 180px;
   height: 180px;
-  border: 2px solid #262322;
-  border-radius: 30px;
+  border: 2px solid var(--color-dark);
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  background-color: #fff;
+  background-color: var(--color-white);
 }
 
 .project-image img {
@@ -598,27 +631,28 @@ button {
   gap: 8px;
 }
 
-.project-title h1 {
-  font-size: 90px;
+.project-title h1,
+.project-detail-title h1 {
+  font-size: clamp(2rem, 6vw, 4rem);
   line-height: 1.15;
-  color: #000;
+  color: var(--color-black);
   word-break: break-word;
 }
 
 .project-detail-author {
   font-size: 15px;
-  color: #4a4846;
+  color: var(--color-muted);
 }
 
 .project-detail-content {
   padding-top: 20px;
-  border-top: 1px solid #d0d0d0;
+  border-top: 1px solid var(--color-border-light);
 }
 
 .project-detail-content p {
   font-size: 16px;
   line-height: 1.65;
-  color: #000;
+  color: var(--color-black);
   white-space: pre-line;
   word-break: break-word;
 }
@@ -627,19 +661,16 @@ button {
   display: flex;
   justify-content: flex-end;
   padding-top: 16px;
-  border-top: 1px solid #d0d0d0;
+  border-top: 1px solid var(--color-border-light);
 }
 
-.btn-devlog {
-  white-space: nowrap;
-}
-
+/* Seção de Devlogs */
 .devlogs {
-  background-color: #f3f3f3;
-  border: 2px solid #000;
-  border-radius: 30px;
-  padding: 20px;
-  height: 680px;
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-black);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  min-height: 680px;
   width: 100%;
 }
 
@@ -648,5 +679,40 @@ button {
 }
 
 .devlogs time {
+  display: block;
   margin-bottom: 20px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .header,
+  .dashboard-header,
+  .new-project-header,
+  .project-detail-header {
+    padding: 16px;
+  }
+
+  .new-project-container,
+  .new-devlog-container {
+    padding: 28px 20px;
+  }
+
+  .project-detail-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .project-image {
+    flex: none;
+    width: 140px;
+    height: 140px;
+  }
+
+  .btn-new-project,
+  .project-card,
+  .devlog-card {
+    width: 100%;
+  }
 }
