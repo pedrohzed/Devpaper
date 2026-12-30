@@ -651,7 +651,7 @@ button {
 
 .project-detail-content {
   display: grid;
-  grid-template-columns: 40% 1fr;
+  grid-template-columns: 45% 1fr;
   grid-template-rows: auto auto;
   column-gap: 24px;
   row-gap: 8px;
@@ -682,19 +682,19 @@ button {
   align-self: start;
 }
 
-.project-detail-content p {
-  font-size: 48px;
+.project-detail-content .p-description {
+  font-size: 32px;
   line-height: 1.65;
   color: var(--color-black);
   white-space: pre-line;
   word-break: break-word;
 }
 
-.project-detail-content .project-detail-author,
 .project-detail-author {
+  padding-top: 10px;
   grid-column: 1;
   grid-row: 2;
-  font-size: 14px;
+  font-size: 20px;
   line-height: 1.4;
   color: var(--color-muted);
 }
@@ -742,7 +742,22 @@ button {
   display: block;
   margin-bottom: 20px;
   color: var(--color-muted);
-  font-size: 14px;
+  font-size: 18px;
+}
+
+.devlog-content p {
+  font-size: 20px;
+  margin-bottom: 30px;
+}
+
+.devlog-img {
+  display: flex;
+  justify-content: center;
+}
+
+.devlog-img img {
+  width: 80%;
+  height: auto;
 }
 
 /* Responsividade */

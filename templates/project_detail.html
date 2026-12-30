@@ -45,7 +45,7 @@
                             >
                         </figure>
                     {% endif %}
-                    <p>{{ project.description }}</p>
+                    <p class="p-description">{{ project.description }}</p>
                     <p class="project-detail-author">by @{{ author.username }}</p>
                 </div>
 
@@ -65,7 +65,6 @@
                 {% endif %}
                 <div class="devlog-content">
                     <p>{{ devlog.content }}</p>
-                </div>
                 {% if devlog.image_url %}
                 <div class="devlog-img">
                     <img src="{{ devlog.image_url }}" alt="devlog img">
