@@ -60,6 +60,7 @@ class Devlog(db.Model):
     
     id = db.Column(db.Integer, primary_key=True)
     project_id = db.Column(db.Integer, db.ForeignKey("projects.id", ondelete="CASCADE"), index=True, nullable=False)
+    title = db.Column(db.String(100), nullable=False)
     content = db.Column(db.Text,nullable=False)
     image_url = db.Column(db.Text, nullable=True)
     created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=lambda: datetime.now(timezone.utc),)

@@ -48,7 +48,7 @@
                     <p>{{ project.description }}</p>
                     <p class="project-detail-author">by @{{ author.username }}</p>
                 </div>
-                
+
                 {% if is_owner %}
                     <div class="project-owner-actions">
                         <a href="{{ url_for('create_devlog', username=author.username, slug=project.slug) }}" class="btn btn-dark">+ New devlog</a>
@@ -57,7 +57,7 @@
             {% if devlogs %}
             <div class="devlogs">
                 {% for devlog in devlogs %}
-                <h2>Devlog #{{ loop.revindex }}</h2>
+                <h2>{{ devlog.title }}</h2>
                 {% if devlog.created_at %}
                 <time datetime="{{ devlog.created_at.isoformat() }}">
                     {{ devlog.created_at.strftime('%Y-%m-%d') }}

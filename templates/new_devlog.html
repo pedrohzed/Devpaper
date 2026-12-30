@@ -36,6 +36,9 @@
                 <label for="contentForm" class="sr-only">Devlog content</label>
                 <textarea name="contentForm" id="contentForm" placeholder="What did you build today?" required>{{ request.form.get('content', '') }}</textarea>
             </div>
+            <div class="input-box">
+                <input type="text" name="titleForm" id="titleForm" maxlength="100" placeholder="Insert your devlog title">
+            </div>
             <div class="create-devlog-button">
                 <button type="submit">Create devlog!</button>
             </div>
