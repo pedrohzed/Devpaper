@@ -5,9 +5,9 @@ from enum import Enum
 from werkzeug.security import check_password_hash, generate_password_hash
 
 class DefaultProjectTypes(str, Enum):
-    HARDWARE = "hardware"
-    WEBSITE = "website"
-    AI = "ai"
+    HARDWARE = "Hardware"
+    WEBSITE = "Website"
+    AI = "AI"
     
 
 class User(UserMixin, db.Model):

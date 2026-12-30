@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{{url_for('static', filename='css/style.css')}}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&family=Manufacturing+Consent&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet">
     <title>{{ project.title }}</title>
 </head>
 <body>
@@ -20,52 +23,53 @@
             {% endif %}
         </nav>
     </header>
-
-    <main class="project-details-main">
-        <section class="project-details">
-            <header class="project-detail-top">
-                <div class="project-detail-title">
-                    <h1 id="project-title">{{ project.title }}</h1>
-                    <span class="project-badge">{{ project.project_type }}</span>
-                    <p class="project-detail-author">by @{{ author.username }}</p>
-                </div>
-                {% if project.image_url %}
-                    <figure class="project-image">
-                        <img
+        <main class="project-details-main">
+            <section class="project-details">
+                <header class="project-detail-top">
+                    <div class="project-detail-title">
+                        <h2>{{ project.project_type }}</h2>
+                        <h1 id="project-title">{{ project.title }}</h1>
+                        <h2><time datetime="{{ project.created_at.isoformat() }}">
+                        {{ project.created_at.strftime('%Y-%m-%d') }}
+                        </time></h2>
+                    </div>
+                </header>
+                <div class="project-detail-content">
+                    {% if project.image_url %}
+                        <figure class="project-image">
+                            <img
                             src="{{ project.image_url }}"
                             alt="{{ project.title }}"
-                        >
-                    </figure>
-                {% endif %}
-            </header>
-
-            <div class="project-detail-content">
-                <p>{{ project.description }}</p>
-            </div>
-            {% if is_owner %}
-                <div class="project-owner-actions">
-                    <a href="{{ url_for('create_devlog', username=author.username, slug=project.slug) }}" class="btn btn-dark">+ New devlog</a>
+                            >
+                        </figure>
+                    {% endif %}
+                    <p>{{ project.description }}</p>
+                    <p class="project-detail-author">by @{{ author.username }}</p>
                 </div>
-            {% endif %}
-        </section>
-        {% if devlogs %}
-        <section class="devlogs">
-            {% for devlog in devlogs %}
-            <h2>Devlog #{{ loop.revindex }}</h2>
-            {% if devlog.created_at %}
-            <time datetime="{{ devlog.created_at.isoformat() }}">
-                {{ devlog.created_at.strftime('%Y-%m-%d') }}
-            </time>
-            {% endif %}
-            <div class="devlog-content">
-                <p>{{ devlog.content }}</p>
+                {% if is_owner %}
+                    <div class="project-owner-actions">
+                        <a href="{{ url_for('create_devlog', username=author.username, slug=project.slug) }}" class="btn btn-dark">+ New devlog</a>
+                    </div>
+                {% endif %}
+            {% if devlogs %}
+            <div class="devlogs">
+                {% for devlog in devlogs %}
+                <h2>Devlog #{{ loop.revindex }}</h2>
+                {% if devlog.created_at %}
+                <time datetime="{{ devlog.created_at.isoformat() }}">
+                    {{ devlog.created_at.strftime('%Y-%m-%d') }}
+                </time>
+                {% endif %}
+                <div class="devlog-content">
+                    <p>{{ devlog.content }}</p>
+                </div>
+                {% if devlog.image_url %}
+                <div class="devlog-img">
+                    <img src="{{ devlog.image_url }}" alt="devlog img">
+                </div>
+                {% endif %}
+                {% endfor %}
             </div>
-            {% if devlog.image_url %}
-            <div class="devlog-img">
-                <img src="{{ devlog.image_url }}" alt="devlog img">
-            </div>
-            {% endif %}
-            {% endfor %}
         </section>
         {% endif %}
     </main>
