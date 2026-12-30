@@ -23,7 +23,7 @@ load_dotenv()
 app = Flask(__name__)
 
 SLUG_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-MAX_DEVLOG_TITLE_LENGTH = 150
+MAX_DEVLOG_TITLE_LENGTH = 100
 
 
 def is_valid_slug(slug: str) -> bool:
