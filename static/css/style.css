@@ -585,6 +585,7 @@ button {
 
 /* Detalhes do Projeto (layout jornal) */
 .project-details-main {
+  background-color: #f3f3f3;
   width: calc(100% - 32px);
   max-width: 860px;
   margin: 0 auto 60px;
@@ -595,7 +596,6 @@ button {
 
 .project-details {
   width: 100%;
-  background-color: var(--color-paper);
   border: 2px solid var(--color-dark);
   padding: 32px;
   display: flex;
@@ -715,9 +715,9 @@ button {
 
 .project-owner-actions {
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   padding-top: 16px;
-  border-top: 1px solid var(--color-border-light);
+  border-top: 2px solid var(--color-black);
 }
 
 /* Seção de Devlogs */
@@ -732,8 +732,10 @@ button {
 }
 
 .devlogs h2 {
-  margin-bottom: 10px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
   text-align: center;
+  border-bottom: 2px solid var(--color-black);
 }
 
 .devlogs time {
